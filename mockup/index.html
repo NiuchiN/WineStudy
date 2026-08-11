@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#120d0d">
+  <meta name="description" content="ワイン勉強会向けスマホWeb資料モックアップ">
+  <title>Pinot Noir — Wine Study No. 01</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <header class="hero section" id="top">
+    <nav class="nav" aria-label="ページ内ナビゲーション">
+      <a class="brand" href="#top">WS / 01</a>
+      <a class="nav-link" href="#wines">Tonight’s wines ↓</a>
+    </nav>
+    <div class="hero-grape" aria-hidden="true">PINOT<br>NOIR</div>
+    <div class="hero-copy reveal">
+      <p class="eyebrow">WINE STUDY · SESSION 01</p>
+      <h1>繊細さは、<br><em>弱さじゃない。</em></h1>
+      <p class="lead">ブルゴーニュとニュージーランド。<br>同じピノ・ノワールを、2つの土地から。</p>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span></span>SCROLL TO TASTE</div>
+  </header>
+
+  <main>
+    <section class="intro section">
+      <div class="section-no reveal">01 — GRAPE</div>
+      <div class="quote reveal"><span>“</span><h2>薄い色の奥に、<br>土地の声がある。</h2></div>
+      <div class="facts reveal">
+        <article><strong>薄</strong><span>色調</span><p>果皮が薄く、淡いルビー色になりやすい。</p></article>
+        <article><strong>香</strong><span>アロマ</span><p>赤い果実、花、土、スパイスへと変化する。</p></article>
+        <article><strong>酸</strong><span>骨格</span><p>鮮やかな酸がワインの輪郭と余韻をつくる。</p></article>
+      </div>
+    </section>
+
+    <section class="origin section">
+      <div class="section-no reveal">02 — TWO PLACES</div>
+      <h2 class="display reveal">北緯47度と、<br><span>南緯45度。</span></h2>
+      <div class="route reveal" aria-label="ブルゴーニュとセントラル・オタゴの比較">
+        <div class="place"><small>FRANCE</small><b>BURGUNDY</b><span>47° N</span></div>
+        <div class="route-line"><i></i></div>
+        <div class="place right"><small>NEW ZEALAND</small><b>CENTRAL OTAGO</b><span>45° S</span></div>
+      </div>
+      <p class="body-copy reveal">涼しい気候を好むピノ・ノワール。でも、石灰質の丘と乾いた大陸性気候では、グラスの表情が変わります。</p>
+    </section>
+
+    <section class="wines section" id="wines">
+      <div class="section-no reveal">03 — TONIGHT’S WINES</div>
+      <h2 class="display reveal">同じ品種。<br><span>違う輪郭。</span></h2>
+
+      <article class="wine-card burgundy reveal">
+        <div class="bottle" aria-hidden="true"><span class="cap"></span><span class="label">01<small>BOURGOGNE</small></span></div>
+        <div class="wine-meta"><span>WINE 01 · FRANCE</span><h3>Bourgogne<br>Pinot Noir</h3><p class="vintage">2022</p><div class="notes"><span>🍒 CHERRY</span><span>🌹 ROSE</span><span>🌿 EARTH</span></div></div>
+      </article>
+
+      <article class="wine-card otago reveal">
+        <div class="bottle" aria-hidden="true"><span class="cap"></span><span class="label">02<small>CENTRAL OTAGO</small></span></div>
+        <div class="wine-meta"><span>WINE 02 · NEW ZEALAND</span><h3>Central Otago<br>Pinot Noir</h3><p class="vintage">2021</p><div class="notes"><span>🍓 BERRY</span><span>🌶 SPICE</span><span>🫐 PLUM</span></div></div>
+      </article>
+    </section>
+
+    <section class="taste section">
+      <div class="section-no reveal">04 — TASTE FIRST</div>
+      <h2 class="display reveal">ラベルを見る前に、<br><span>感じたことを。</span></h2>
+      <div class="taste-grid reveal">
+        <label>香り<input type="range" min="1" max="5" value="3"><span>繊細 ↔ 豊か</span></label>
+        <label>酸味<input type="range" min="1" max="5" value="3"><span>穏やか ↔ 鮮やか</span></label>
+        <label>果実味<input type="range" min="1" max="5" value="3"><span>赤系 ↔ 黒系</span></label>
+      </div>
+      <p class="micro reveal">スライダーを動かして、自分の印象を残してみよう。</p>
+    </section>
+
+    <section class="reveal-answer section">
+      <div class="section-no reveal">05 — BLIND QUESTION</div>
+      <div class="question reveal">
+        <p>QUESTION 01</p>
+        <h2>より温暖な土地を<br>感じるのはどちら？</h2>
+        <button class="answer-btn" type="button" aria-expanded="false" aria-controls="answerPanel">答えとヒントを見る <span>＋</span></button>
+        <div class="answer-panel" id="answerPanel" hidden>
+          <small>OUR GUESS</small><strong>WINE 02<br>CENTRAL OTAGO</strong><p>熟した果実、やや高いアルコール感、甘いスパイスがヒント。ただし造り手や年によって例外もあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="quiz section">
+      <div class="section-no reveal">06 — QUICK QUIZ</div>
+      <h2 class="display reveal">30秒で、<br><span>おさらい。</span></h2>
+      <form id="quizForm" class="quiz-form reveal">
+        <fieldset>
+          <legend>ピノ・ノワールの一般的な特徴は？</legend>
+          <label><input type="radio" name="quiz" value="a"><span>A</span>濃い色と強いタンニン</label>
+          <label><input type="radio" name="quiz" value="b"><span>B</span>高い酸と赤い果実</label>
+          <label><input type="radio" name="quiz" value="c"><span>C</span>低い酸とトロピカル香</label>
+        </fieldset>
+        <button type="submit">CHECK ANSWER</button>
+        <p id="quizResult" class="quiz-result" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="closing section">
+      <p class="eyebrow reveal">ONE LAST SIP</p>
+      <h2 class="reveal">正解より、<br><em>自分の言葉を。</em></h2>
+      <p class="reveal">今日感じた香りを、ひとつだけ覚えて帰ろう。</p>
+      <a class="back-top reveal" href="#top">BACK TO TOP ↑</a>
+    </section>
+  </main>
+
+  <footer><span>WINE STUDY / 01</span><span>DRINK CURIOUSLY.</span></footer>
+</body>
+</html>
