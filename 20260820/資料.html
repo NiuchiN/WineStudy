@@ -218,8 +218,8 @@
     .triangle-shape { position: absolute; inset: 10% 8% 9%; background: linear-gradient(155deg, var(--lime), #cf7667 55%, #72466e); clip-path: polygon(50% 0, 100% 100%, 0 100%); opacity: .9; }
     .triangle-shape::after { content: ""; position: absolute; inset: 16%; background: var(--ink); clip-path: inherit; opacity: .83; }
     .triangle-label { position: absolute; z-index: 1; font-weight: 900; font-size: .78rem; }
-    .triangle-label.acid { top: 0; left: 50%; transform: translateX(-50%); }
-    .triangle-label.tannin { bottom: 0; left: 0; }
+    .triangle-label.acid { bottom: 0; left: 0; }
+    .triangle-label.tannin { top: 0; left: 50%; transform: translateX(-50%); }
     .triangle-label.sweet { bottom: 0; right: 0; }
     .taste-signs { display: grid; gap: 9px; }
     .taste-signs div { display: grid; grid-template-columns: 4.3rem 1fr; gap: 10px; padding: 13px; border: 1px solid var(--line); }
@@ -233,19 +233,23 @@
     .signature { background: var(--lime); color: var(--dark-text); }
     .signature-grid { display: grid; gap: 12px; margin-top: 46px; }
     .signature-card { padding: 24px 20px; background: var(--ink); color: var(--text); }
-    .signature-card > small { color: var(--lime); font-size: .6rem; font-weight: 800; letter-spacing: .15em; }
+    .signature-card > small { color: var(--lime); font-size: .68rem; font-weight: 800; letter-spacing: .08em; }
     .signature-card h3 { margin: 9px 0 18px; font: 700 1.45rem var(--serif); }
-    .profile-line { display: flex; flex-wrap: wrap; gap: 7px; }
-    .profile-line span { border: 1px solid var(--line); padding: 8px 9px; color: #d5cac6; font-size: .65rem; }
-    .profile-meter { display: grid; grid-template-columns: 4.4rem 1fr; gap: 9px; align-items: center; margin: 12px 0; font-size: .7rem; }
+    .signature-axes { display: grid; gap: 8px; }
+    .signature-axis { display: grid; grid-template-columns: 4.2rem 1fr; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); }
+    .signature-axis > b { color: var(--lime); font: 700 .82rem var(--serif); }
+    .signature-axis p { margin: 0; color: var(--muted); font-size: .68rem; line-height: 1.65; }
+    .signature-axis p strong { display: block; margin-bottom: 3px; color: var(--text); font-size: .78rem; }
+    .profile-meter { display: grid; grid-template-columns: 4.2rem 1fr 4.8rem; gap: 9px; align-items: center; margin: 14px 0; font-size: .7rem; }
     .profile-meter i { height: 7px; background: rgba(255,255,255,.13); }
     .profile-meter i::after { content: ""; display: block; width: var(--level); height: 100%; background: var(--lime); }
-    .climate-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-    .climate-compare div { padding: 16px 12px; background: #2b1920; }
-    .climate-compare small { display: block; color: var(--lime); font-size: .58rem; letter-spacing: .1em; }
-    .climate-compare b { display: block; margin: 8px 0; font: 700 .92rem var(--serif); }
-    .climate-compare p { margin: 0; color: var(--muted); font-size: .64rem; line-height: 1.55; }
-    .remember { margin-top: 40px; padding: 24px 4px 0; border-top: 1px solid rgba(23,13,18,.25); font: 700 1.35rem/1.65 var(--serif); }
+    .profile-meter > strong { color: var(--text); font-size: .65rem; text-align: right; }
+    .remember { margin-top: 40px; padding: 24px 4px 0; border-top: 1px solid rgba(23,13,18,.25); font: 700 1.35rem/1.8 var(--serif); }
+    .remember-title { display: block; margin-bottom: 3px; color: rgba(38,28,29,.7); font-size: .78rem; font-family: var(--sans); letter-spacing: .08em; }
+    .remember-keyword { display: inline-flex; align-items: baseline; white-space: nowrap; }
+    .remember-keyword strong { color: var(--wine); font-size: 1.75rem; letter-spacing: -.04em; }
+    .remember-keyword small { margin-left: 4px; color: rgba(38,28,29,.55); font: 500 0.9rem var(--sans); }
+    .remember-separator { color: rgba(38,28,29,.55); font-size: .9rem; }
 
     .pairing { background: #5f1831; }
     .pairing-grid { display: grid; gap: 10px; margin-top: 42px; }
@@ -286,10 +290,20 @@
     .saved { color: #6a5c58; font-size: .62rem; white-space: nowrap; }
     .note-group { margin-top: 28px; }
     .note-group > label, .note-group > p { display: block; margin: 0 0 11px; font: 700 .8rem var(--serif); }
-    .swatches, .chip-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .swatch { min-height: 42px; border: 2px solid transparent; color: #fff; padding: 8px 11px; font-size: .66rem; cursor: pointer; }
-    .swatch:nth-child(1){background:#56102b}.swatch:nth-child(2){background:#781a39}.swatch:nth-child(3){background:#8c3046}.swatch:nth-child(4){background:#995e45}
-    .swatch[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--paper); }
+    .note-scale-label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; font: 700 .76rem var(--serif); }
+    .note-scale-label output { color: var(--wine); font: 700 .61rem var(--sans); text-align: right; }
+    .visual-range { appearance: none; -webkit-appearance: none; width: 100%; height: 38px; margin: 0; border: 1px solid rgba(38,28,29,.28); border-radius: 0; cursor: pointer; }
+    .visual-range.color-balance { background: linear-gradient(90deg, #584174 0%, #802644 50%, #9b6546 100%); }
+    .fruit-range-wrap { position: relative; height: 46px; border: 1px solid rgba(38,28,29,.28); background: linear-gradient(90deg, #3f64a8 0% 14.285%, #7552a0 14.285% 28.57%, #584174 28.57% 42.855%, #281a2b 42.855% 57.14%, #5a182b 57.14% 71.425%, #a1283f 71.425% 85.71%, #a55345 85.71% 100%); }
+    .fruit-range-wrap .visual-range.fruit-aroma { position: absolute; top: 4px; left: calc(7.142857% - 8px); width: calc(85.714286% + 16px); border: 0; background: transparent; }
+    .visual-range::-webkit-slider-runnable-track { height: 38px; background: transparent; }
+    .visual-range::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; box-sizing: border-box; width: 16px; height: 46px; margin-top: -4px; border: 3px solid var(--ink); border-radius: 8px; background: var(--paper); box-shadow: 0 1px 5px rgba(0,0,0,.35); }
+    .visual-range::-moz-range-track { height: 38px; background: transparent; }
+    .visual-range::-moz-range-thumb { box-sizing: border-box; width: 16px; height: 46px; border: 3px solid var(--ink); border-radius: 8px; background: var(--paper); box-shadow: 0 1px 5px rgba(0,0,0,.35); }
+    .scale-ends { display: flex; justify-content: space-between; margin-top: 7px; color: #6e605c; font-size: .58rem; font-weight: 700; }
+    .fruit-scale-labels { display: grid; grid-template-columns: repeat(7,1fr); margin-top: 7px; color: #6e605c; font-size: .5rem; text-align: center; }
+    .aroma-extra-label { margin: 22px 0 10px; color: #6e605c; font-size: .62rem; font-weight: 800; }
+    .chip-options { display: flex; flex-wrap: wrap; gap: 8px; }
     .aroma-chip { min-height: 40px; border: 1px solid #bcae9c; background: transparent; color: var(--dark-text); padding: 8px 11px; font-size: .68rem; cursor: pointer; }
     .aroma-chip[aria-pressed="true"] { background: var(--ink); color: var(--text); border-color: var(--ink); }
     .range-row { margin: 20px 0; }
@@ -308,6 +322,10 @@
     .review-form legend { width: 100%; padding: 0 0 18px; font: 700 1rem/1.6 var(--serif); }
     .review-option { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; padding: 12px 0; color: #d7cbc8; font-size: .78rem; line-height: 1.55; cursor: pointer; }
     .review-option input { margin-top: 3px; accent-color: var(--lime); }
+    .review-fill { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+    .review-fill label { display: grid; gap: 7px; color: var(--muted); font-size: .58rem; }
+    .review-fill input { width: 100%; min-width: 0; min-height: 48px; border: 1px solid var(--line); border-radius: 0; background: rgba(255,255,255,.06); color: var(--text); padding: 8px 5px; text-align: center; font-size: .9rem; }
+    .review-fill input::placeholder { color: #89797a; }
     .check-button { width: 100%; min-height: 56px; border: 0; background: var(--lime); color: var(--ink); font-weight: 900; letter-spacing: .1em; cursor: pointer; }
     .review-result { min-height: 84px; margin: 15px 0 0; padding: 18px; border: 1px solid var(--line); color: #d5c8c5; font-size: .78rem; line-height: 1.75; }
     .review-result strong { color: var(--lime); }
@@ -386,7 +404,7 @@
           </div>
           <div class="contrast-item">
             <span>ワイン （原料：🍇）</span>
-            <h3>巨峰とマスカット。<br>味の違い、わかりますか？</h3>
+            <h3>巨峰とマスカット。<br>味の違い、わかりますよね？</h3>
           </div>
         </div>
         <p class="bridge reveal">だからワインを知る近道は、代表的なブドウ品種をひとつずつ覚えること。今夜は赤ワインの代表、カベルネ・ソーヴィニヨンについて勉強していきましょう。</p>
@@ -429,7 +447,7 @@
         <p class="fact-note reveal">17世紀ごろのボルドーで自然交配したと考えられ、1997年にUC DavisのDNA分析で両親が確認されました。</p>
         <div class="stat-card reveal">
           <p class="stat-kicker">WORLD No.1</p>
-          <h3>世界中のワイン用ブドウのなかで<br><em>栽培面積 第1位</em></h3>
+          <h3>世界のワイン用ブドウのなかで<br><em>栽培面積 第1位</em></h3>
           <div class="stat-detail">
             <span>世界の栽培面積</span>
             <strong>約34万ha</strong>
@@ -453,12 +471,12 @@
         <p class="section-label reveal">03 — A year in the vineyard</p>
         <h2 class="display reveal">春に芽吹き、<br><em>秋の最後に熟す。</em></h2>
         <div class="timeline reveal">
-          <article class="season-step"><div class="dot">3–4月</div><div><h3>芽吹き <span>BUD BREAK</span></h3><p>カベルネは多くの品種より芽吹きが遅め。春の遅霜の被害を受けにくい傾向があります。</p></div></article>
+          <article class="season-step"><div class="dot">3–4月</div><div><h3>芽吹き <span>BUD BREAK</span></h3><p>カベルネ・ソーヴィニョンは多くの品種より芽吹きが遅め。春の遅霜の被害を受けにくい傾向があります。</p></div></article>
           <article class="season-step"><div class="dot">5–6月</div><div><h3>開花・結実 <span>FLOWER / SET</span></h3><p>小さな花が咲き、受粉した実がブドウの房になる。</p></div></article>
           <article class="season-step"><div class="dot">7–8月</div><div><h3>ヴェレゾン <span>VERAISON</span></h3><p>実が柔らかくなり、緑から紫へ色づいていく。</p></div></article>
-          <article class="season-step"><div class="dot">9–10月</div><div><h3>収穫 <span>HARVEST</span></h3><p>カベルネは晩熟。糖だけでなく、果皮や種まで熟すのを待って遅めに収穫します。</p></div></article>
+          <article class="season-step"><div class="dot">9–10月</div><div><h3>収穫 <span>HARVEST</span></h3><p>カベルネ・ソーヴィニョンは晩熟。糖だけでなく、果皮や種まで熟すのを待って遅めに収穫します。</p></div></article>
         </div>
-        <div class="late-note reveal"><b>カベルネには十分な暖かさが必要</b><p>晩熟品種なので、果実・果皮・種が熟すまで、秋まで続く暖かさが必要です。寒い年は熟度が上がりにくく、秋雨が続く年は腐敗を避けるため完熟前の収穫を迫られ、青い香りや硬い渋みが残るリスクがあります。</p></div>
+        <div class="late-note reveal"><b>カベルネ・ソーヴィニョンには十分な暖かさが必要</b><p>晩熟品種なので、果実・果皮・種が熟すまで、秋まで続く暖かさが必要です。寒い年は熟度が上がりにくく、秋雨が続く年は腐敗を避けるため完熟前の収穫を迫られ、青い香りや硬い渋みが残るリスクがあります。</p></div>
       </div>
     </section>
 
@@ -498,14 +516,14 @@
     <section class="tasting section" id="taste" data-nav="taste">
       <div class="section-inner">
         <p class="section-label reveal">05 — How to taste</p>
-        <h2 class="display reveal">ワインの特徴<br><em>その前に・・・</em></h2>
+        <h2 class="display reveal">ワインの特徴<br><em>その前に。</em></h2>
         <p class="tasting-question reveal">レストランのワインメニューで、こんなコメントを見たことありませんか？</p>
         <blockquote class="tasting-quote reveal">「熟したレッドカラント、ブラックベリーの果実にリコリスやシナモン、バニラの香りが広がります。鮮やかでジューシーな熟したベリーの風味に、柔らかくビロードのようなタンニンが包み込む、バランスが良く飲み飽きしないミディアムボディのスタイルです」</blockquote>
         <p class="tasting-confusion reveal">……どういうこと？</p>
         <div class="reassure reveal">
-          <small>でも、安心してください。ワインの特徴は</small>
-          <strong>色・香り・味を見るだけ。</strong>
-          <p>この3つは世界共通の見方です。今日は入門編なので、全部わからなくても大丈夫。一緒にひとつずつ試してみましょう。</p>
+          <small>安心してください。ワインの特徴は</small>
+          <strong>色・香り・味を表現しているだけ。</strong>
+          <p>この3つは世界共通の見方です。今日は入門編なので、全部わからなくても大丈夫。ワインの特徴ってそうやって表現するんだって知ることが第1歩。</p>
         </div>
         <nav class="three-steps reveal" aria-label="テイスティング3ステップ">
           <a href="#sense-color"><span>STEP 1</span><b>色</b></a>
@@ -514,8 +532,8 @@
         </nav>
 
         <article class="sense reveal" id="sense-color">
-          <div class="sense-head"><div class="sense-no">01</div><h3>色を見る<small>APPEARANCE · 難易度 ★☆☆</small></h3></div>
-          <p class="howto">見るだけなので、いちばん簡単。<b>白い背景</b>の前でグラスを45度ほど傾け、次の2点を見ます。</p>
+          <div class="sense-head"><div class="sense-no">01</div><h3>色を見る</h3></div>
+          <p class="howto"><b>白い背景</b>の前でグラスを45度ほど傾け、次の2点を見ます。</p>
           <div class="color-points">
             <div class="color-point">
               <b>1　色の濃淡 <small>品種を推測するヒント</small></b>
@@ -531,13 +549,13 @@
         </article>
 
         <article class="sense reveal" id="sense-aroma">
-          <div class="sense-head"><div class="sense-no">02</div><h3>香りを探す<small>NOSE · 難易度 ★★★</small></h3></div>
-          <p class="howto">普段、何かの香りを集中して嗅ぐ機会は少ないので、難しくて当然です。やり方は人によりますが今日は私が習った方法を少しだけお伝えします。</p>
-          <p class="howto"><b>一度に全部探さない。</b>まず果実、次に花、次に緑というように、香りのグループをひとつずつ探します。最初はいちばん大切な「果実の色」から探すのがよいです。</p>
+          <div class="sense-head"><div class="sense-no">02</div><h3>香りを探す</h3></div>
+          <p class="howto">香りを感じるのはとても難しいです・・・。やり方は人によりますが今日は私が習った方法を少しだけお伝えします。</p>
+          <p class="howto">赤ワインの香りは、果実・花・緑・その他の軸で表現されます。大事なのは<b>一度に全部の軸を探さない</b>こと。まず果実、次に花、次に緑というように、香りのグループをひとつずつ探します。最初はいちばん分かりやすい「果実」から探すのがよいです。</p>
           <div class="aroma-groups">
-            <div class="wide"><b>1　果実の色</b><div class="aroma-spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="aroma-labels"><span>青</span><span>紫</span><span>黒紫</span><span>黒</span><span>濃い赤</span><span>赤</span><span>朱</span></div><span>青・紫＝ブルーベリー／黒紫＝ブラックベリー／黒＝カシス／濃い赤＝ブラックチェリー／赤＝ラズベリー／朱＝乾燥イチジク</span></div>
-            <div><b>2　花の色</b><span>赤〜赤黒＝バラ／紫＝スミレ／真っ赤＝ボタン／ピンク＝ゼラニウム</span></div>
-            <div><b>3　緑を探す</b><span>葉・茎・草のどれか。乾いているか、湿っているか、清涼感があるか。</span></div>
+            <div class="wide"><b>1　果実</b><small>以下のカラースケールの中でどんな色の果実っぽい香りがするかを感じてみてください</small><div class="aroma-spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="aroma-labels"><span>青</span><span>紫</span><span>黒紫</span><span>黒</span><span>濃い赤</span><span>赤</span><span>朱</span></div><span>青・紫＝ブルーベリー／黒紫＝ブラックベリー／黒＝カシス／濃い赤＝ブラックチェリー／赤＝ラズベリー／朱＝乾燥イチジク</span></div>
+            <div><b>2　花</b><span>どんな色の花っぽい香りがするかを感じてみてください。</span><span>赤〜赤黒＝バラ／紫＝スミレ／真っ赤＝ボタン／ピンク＝ゼラニウム</span></div>
+            <div><b>3　緑</b><span>葉・茎・草で行くとどんな香りがするか。乾いているか、湿っているか、清涼感があるか。を感じてみてください。</span></div>
             <div class="wide"><b>そのほか</b><span>スパイスや樽の印象もありますが、まずは「果実・花・緑」まで見つけられれば十分です。</span></div>
           </div>
           <div class="swirl"><b>香りはあくまでイメージ。</b><p>実際にその物の香りがするわけではありません。「黒っぽい香りのイメージ」を「カシスの香り」と名付けようみたいなあくまでイメージです。</p></div>
@@ -545,7 +563,7 @@
         </article>
 
         <article class="sense reveal" id="sense-palate">
-          <div class="sense-head"><div class="sense-no">03</div><h3>味を感じる<small>PALATE · 難易度 ★★☆</small></h3></div>
+          <div class="sense-head"><div class="sense-no">03</div><h3>味を感じる</h3></div>
           <p class="howto">小さく一口、少し口に含みます。舌の「味」だけでなく、唾液や歯、歯ぐきの<b>体の反応</b>を手がかりにします。赤ワインは主に「酸・タンニン・甘み」の3つで考えます。</p>
           <div class="taste-triangle" aria-label="酸味、タンニン、甘みの三角形"><div class="triangle-shape"></div><span class="triangle-label acid">酸</span><span class="triangle-label tannin">タンニン</span><span class="triangle-label sweet">甘み</span></div>
           <div class="taste-signs">
@@ -566,15 +584,17 @@
 
     <section class="signature section" id="signature">
       <div class="section-inner">
-        <p class="section-label dark reveal">06 — Cabernet signature</p>
-        <h2 class="display dark reveal">カベルネらしさを、<br><em>1枚に。</em></h2>
+        <p class="section-label dark reveal">06 — CABERNET SIGNATURE</p>
+        <h2 class="display dark reveal">カベルネらしさを、<br><em>色・香り・味で。</em></h2>
         <div class="signature-grid reveal">
-          <article class="signature-card"><small>COLOR</small><h3>濃いルビー〜紫</h3><div class="profile-line"><span>中心が不透明</span><span>若いほど紫</span><span>熟成でレンガ色</span></div></article>
-          <article class="signature-card"><small>AROMA</small><h3>黒い果実が主役</h3><div class="profile-line"><span>カシス</span><span>ブラックベリー</span><span>スミレ</span><span>ミント</span><span>杉</span><span>バニラ</span></div></article>
-          <article class="signature-card"><small>PALATE</small><h3>強い骨格</h3><div class="profile-meter"><span>酸</span><i style="--level:78%"></i></div><div class="profile-meter"><span>タンニン</span><i style="--level:88%"></i></div><div class="profile-meter"><span>甘み</span><i style="--level:18%"></i></div><div class="profile-meter"><span>ボディ</span><i style="--level:84%"></i></div></article>
-          <article class="signature-card"><small>CLIMATE</small><h3>熟し方で表情が変わる</h3><div class="climate-compare"><div><small>COOLER</small><b>引き締まる</b><p>カシス、ピーマン、杉、酸</p></div><div><small>WARMER</small><b>ふくよか</b><p>熟した黒果実、ジャム、甘い樽香</p></div></div></article>
+          <article class="signature-card"><small>色</small><h3>濃く、若いうちは紫が多い</h3><div class="signature-axes"><div class="signature-axis"><b>濃さ</b><p><strong>濃い</strong>中心が透けにくく、深い色合い。</p></div><div class="signature-axis"><b>エッジ</b><p><strong>若いうちは紫</strong>熟成するとオレンジ〜レンガ色が増える。</p></div></div></article>
+          <article class="signature-card"><small>香り</small><h3>黒い果実を中心に広がる</h3><div class="signature-axes"><div class="signature-axis"><b>1　果実</b><p><strong>黒</strong>カシス、ブラックベリー、ブラックチェリー。</p></div><div class="signature-axis"><b>2　花</b><p><strong>紫</strong>スミレのような紫色の花。</p></div><div class="signature-axis"><b>3　緑</b><p><strong>青さ・清涼感</strong>ピーマン、ミントなどの葉やハーブ。</p></div><div class="signature-axis"><b>4　その他</b><p><strong>樽・熟成の香り</strong>杉、バニラ、タバコなど。</p></div></div></article>
+          <article class="signature-card"><small>味</small><h3>タンニンを中心とした強い骨格</h3><div class="profile-meter"><span>酸</span><i style="--level:78%"></i><strong>やや強い</strong></div><div class="profile-meter"><span>タンニン</span><i style="--level:88%"></i><strong>強い</strong></div><div class="profile-meter"><span>甘み</span><i style="--level:18%"></i><strong>少ない</strong></div></article>
         </div>
-        <p class="remember reveal">覚え方：<br>「<strong>濃</strong>い、<strong>黒</strong>い、<strong>強</strong>い」の3K。</p>
+        <p class="remember reveal" aria-label="まとめると、濃いは色、黒いは果実の香り、強いは酸とタンニン">
+          <span class="remember-title">まとめると：</span>
+          「<span class="remember-keyword"><strong>濃い</strong><small>（色）</small></span><span class="remember-separator">、</span><span class="remember-keyword"><strong>黒い</strong><small>（果実の香り）</small></span><span class="remember-separator">、</span><span class="remember-keyword"><strong>強い</strong><small>（酸とタンニン）</small></span>」
+        </p>
       </div>
     </section>
 
@@ -597,12 +617,12 @@
         <h2 class="display reveal">6か国、<br><em>6つのカベルネ。</em></h2>
         <p class="route-title reveal">まずは説明を開かず、自分の印象をメモ。飲んだあとに「答え合わせ用ヒント」を見てみよう。</p>
         <div class="wine-list">
-          <article class="wine-card reveal" data-no="01"><div class="wine-top"><span class="wine-country">SPAIN · スペイン</span><span class="wine-flag" aria-hidden="true">🇪🇸</span></div><h3>ドン・シモン プレミアム<br>カベルネ・ソーヴィニヨン</h3><p class="region">Spain · 1,000ml</p><div class="wine-tags"><span>100% CABERNET</span><span>DAILY STYLE</span></div><details><summary>答え合わせ用ヒント</summary><p>ブラックチェリーやラズベリー、芳醇な果実味。タンニンと酸のバランスを意識してみよう。</p><a class="source-link" href="https://syuraku-shop.jp/?pid=175779151" target="_blank" rel="noreferrer">商品情報を見る ↗</a></details></article>
-          <article class="wine-card reveal" data-no="02"><div class="wine-top"><span class="wine-country">USA · CALIFORNIA</span><span class="wine-flag" aria-hidden="true">🇺🇸</span></div><h3>ジョエル・ゴット “815”<br>カベルネ・ソーヴィニヨン</h3><p class="region">California · 2022掲載時</p><div class="wine-tags"><span>100% CABERNET</span><span>14.1%掲載時</span></div><details><summary>答え合わせ用ヒント</summary><p>熟したレッドカラントとブラックベリー、リコリス、シナモン、バニラ。柔らかなタンニン。</p><a class="source-link" href="https://www.shiawasewine-c.com/?pid=91857063" target="_blank" rel="noreferrer">商品情報を見る ↗</a></details></article>
-          <article class="wine-card reveal" data-no="03"><div class="wine-top"><span class="wine-country">AUSTRALIA · COONAWARRA</span><span class="wine-flag" aria-hidden="true">🇦🇺</span></div><h3>ウィンズ・クナワラ・エステート<br>ブラック・ラベル</h3><p class="region">Coonawarra · 2022掲載時</p><div class="wine-tags"><span>100% CABERNET</span><span>TERRA ROSSA</span></div><details><summary>答え合わせ用ヒント</summary><p>黒スグリ、ブラックプラム、タバコ、ココア、セージ。きめ細かなタンニンと爽やかな酸。</p><a class="source-link" href="https://www.wynns.com.au/en-au/black-label-cabernet-sauvignon-2022-8092991.html" target="_blank" rel="noreferrer">公式情報を見る ↗</a></details></article>
-          <article class="wine-card reveal" data-no="04"><div class="wine-top"><span class="wine-country">FRANCE · BORDEAUX</span><span class="wine-flag" aria-hidden="true">🇫🇷</span></div><h3>ユベール・ド・ブアール<br>カベルネ・ソーヴィニヨン</h3><p class="region">Bordeaux · 当日ヴィンテージを確認</p><div class="wine-tags"><span>100% CABERNET</span><span>BORDEAUX</span></div><details><summary>答え合わせ用ヒント</summary><p>掲載例ではカシス、ブラックプラム、桑の実、ミント。ミディアムボディで柔らかなタンニン。</p><a class="source-link" href="https://wsommelier.com/category/2051/2101020017127.html" target="_blank" rel="noreferrer">商品情報を見る ↗</a></details></article>
-          <article class="wine-card reveal" data-no="05"><div class="wine-top"><span class="wine-country">TAIWAN · 台湾</span><span class="wine-flag" aria-hidden="true">🇹🇼</span></div><h3>台湾<br>カベルネ・ソーヴィニヨン</h3><p class="region">銘柄・産地・年は当日のラベルで確認</p><div class="wine-tags"><span>100% CABERNET</span><span>BLIND FIRST</span></div><details><summary>飲むときの問い</summary><p>温暖・多湿な土地の個性は、果実の熟し方、酸、ハーブ感のどこに出ているだろう？</p></details></article>
-          <article class="wine-card reveal" data-no="06"><div class="wine-top"><span class="wine-country">CHINA · 中国</span><span class="wine-flag" aria-hidden="true">🇨🇳</span></div><h3>中国<br>カベルネ・ソーヴィニヨン</h3><p class="region">銘柄・産地・年は当日のラベルで確認</p><div class="wine-tags"><span>100% CABERNET</span><span>BLIND FIRST</span></div><details><summary>飲むときの問い</summary><p>黒い果実、樽香、酸、タンニンの中で、最初に気づくのはどれだろう？</p></details></article>
+          <article class="wine-card reveal" data-no="01"><div class="wine-top"><span class="wine-country">FRANCE · BORDEAUX</span><span class="wine-flag" aria-hidden="true">🇫🇷</span></div><h3>ユベール・ド・ブアール<br>カベルネ・ソーヴィニヨン</h3><p class="region">Bordeaux · 当日ヴィンテージを確認</p><div class="wine-tags"><span>100% CABERNET</span><span>BORDEAUX</span></div><details><summary>答え合わせ用ヒント</summary><p>掲載例ではカシス、ブラックプラム、桑の実、ミント。ミディアムボディで柔らかなタンニン。</p><a class="source-link" href="https://wsommelier.com/category/2051/2101020017127.html" target="_blank" rel="noreferrer">商品情報を見る ↗</a></details></article>
+          <article class="wine-card reveal" data-no="02"><div class="wine-top"><span class="wine-country">SPAIN · スペイン</span><span class="wine-flag" aria-hidden="true">🇪🇸</span></div><h3>ドン・シモン プレミアム<br>カベルネ・ソーヴィニヨン</h3><p class="region">Spain · 1,000ml</p><div class="wine-tags"><span>100% CABERNET</span><span>DAILY STYLE</span></div><details><summary>答え合わせ用ヒント</summary><p>ブラックチェリーやラズベリー、芳醇な果実味。タンニンと酸のバランスを意識してみよう。</p><a class="source-link" href="https://syuraku-shop.jp/?pid=175779151" target="_blank" rel="noreferrer">商品情報を見る ↗</a></details></article>
+          <article class="wine-card reveal" data-no="03"><div class="wine-top"><span class="wine-country">USA · CALIFORNIA</span><span class="wine-flag" aria-hidden="true">🇺🇸</span></div><h3>ジョエル・ゴット “815”<br>カベルネ・ソーヴィニヨン</h3><p class="region">California · 2022掲載時</p><div class="wine-tags"><span>100% CABERNET</span><span>14.1%掲載時</span></div><details><summary>答え合わせ用ヒント</summary><p>熟したレッドカラントとブラックベリー、リコリス、シナモン、バニラ。柔らかなタンニン。</p><a class="source-link" href="https://www.shiawasewine-c.com/?pid=91857063" target="_blank" rel="noreferrer">商品情報を見る ↗</a></details></article>
+          <article class="wine-card reveal" data-no="04"><div class="wine-top"><span class="wine-country">AUSTRALIA · COONAWARRA</span><span class="wine-flag" aria-hidden="true">🇦🇺</span></div><h3>クナワラ・シリーズ<br>カベルネ・ソーヴィニヨン</h3><p class="region">Parker Coonawarra Estate · 2022</p><div class="wine-tags"><span>100% CABERNET</span><span>14.0%</span><span>TERRA ROSSA</span></div><details><summary>答え合わせ用ヒント</summary><p>ブラックベリーなどの豊かなベリー、杉、甘草、わずかなミルクチョコレート。凝縮した果実味と緻密なタンニンを備えた、力強くリッチな味わい。</p><a class="source-link" href="https://www.enoteca.co.jp/item/detail/NS02Q0020?td_seg=tds773385" target="_blank" rel="noreferrer">商品情報を見る ↗</a></details></article>
+          <article class="wine-card reveal" data-no="05"><div class="wine-top"><span class="wine-country">TAIWAN · 台湾</span><span class="wine-flag" aria-hidden="true">🇹🇼</span></div><h3>玉泉<br>極品紅麴葡萄酒</h3><p class="region">Taiwan · カベルネ・ソーヴィニヨン</p><div class="wine-tags"><span>100% CABERNET</span><span>BLIND FIRST</span></div><details><summary>飲むときの問い</summary><p>温暖・多湿な土地の個性は、果実の熟し方、酸、ハーブ感のどこに出ているだろう？</p></details></article>
+          <article class="wine-card reveal" data-no="06"><div class="wine-top"><span class="wine-country">CHINA · 中国</span><span class="wine-flag" aria-hidden="true">🇨🇳</span></div><h3>昌黎长城庄园<br>九四高級千紅葡萄酒</h3><p class="region">河北省秦皇島市 · カベルネ・ソーヴィニヨン</p><div class="wine-tags"><span>CABERNET SAUVIGNON</span><span>BLIND FIRST</span></div><details><summary>飲むときの問い</summary><p>黒い果実、樽香、酸、タンニンの中で、最初に気づくのはどれだろう？</p></details></article>
         </div>
       </div>
     </section>
@@ -613,17 +633,28 @@
         <h2 class="display dark reveal">自分のことばを、<br><em>1つ残す。</em></h2>
         <p class="paper-copy body-copy reveal">正解と同じでなくて大丈夫。感じたものをタップして、最後に「一言だけ」残してみよう。</p>
         <div class="note-tabs reveal" role="tablist" aria-label="テイスティングするワイン">
-          <button class="note-tab" type="button" role="tab" aria-selected="true" data-wine="spain" data-country="01 · SPAIN" data-name="ドン・シモン"><small>WINE 01</small><b>スペイン</b></button>
-          <button class="note-tab" type="button" role="tab" aria-selected="false" data-wine="usa" data-country="02 · USA" data-name="ジョエル・ゴット 815"><small>WINE 02</small><b>アメリカ</b></button>
-          <button class="note-tab" type="button" role="tab" aria-selected="false" data-wine="australia" data-country="03 · AUSTRALIA" data-name="ウィンズ ブラック・ラベル"><small>WINE 03</small><b>豪州</b></button>
-          <button class="note-tab" type="button" role="tab" aria-selected="false" data-wine="france" data-country="04 · FRANCE" data-name="ユベール・ド・ブアール"><small>WINE 04</small><b>フランス</b></button>
-          <button class="note-tab" type="button" role="tab" aria-selected="false" data-wine="taiwan" data-country="05 · TAIWAN" data-name="台湾 カベルネ"><small>WINE 05</small><b>台湾</b></button>
-          <button class="note-tab" type="button" role="tab" aria-selected="false" data-wine="china" data-country="06 · CHINA" data-name="中国 カベルネ"><small>WINE 06</small><b>中国</b></button>
+          <button class="note-tab" type="button" role="tab" aria-selected="true" data-wine="france" data-country="01 · FRANCE" data-name="ユベール・ド・ブアール"><small>WINE 01</small><b>フランス</b></button>
+          <button class="note-tab" type="button" role="tab" aria-selected="false" data-wine="spain" data-country="02 · SPAIN" data-name="ドン・シモン"><small>WINE 02</small><b>スペイン</b></button>
+          <button class="note-tab" type="button" role="tab" aria-selected="false" data-wine="usa" data-country="03 · USA" data-name="ジョエル・ゴット 815"><small>WINE 03</small><b>アメリカ</b></button>
+          <button class="note-tab" type="button" role="tab" aria-selected="false" data-wine="australia" data-country="04 · AUSTRALIA / COONAWARRA" data-name="パーカー クナワラ・シリーズ"><small>WINE 04</small><b>豪州</b></button>
+          <button class="note-tab" type="button" role="tab" aria-selected="false" data-wine="taiwan" data-country="05 · TAIWAN" data-name="玉泉 極品紅麴葡萄酒"><small>WINE 05</small><b>台湾</b></button>
+          <button class="note-tab" type="button" role="tab" aria-selected="false" data-wine="china" data-country="06 · 中国・河北省秦皇島市" data-name="昌黎长城庄园 九四高級千紅葡萄酒"><small>WINE 06</small><b>中国</b></button>
         </div>
         <div class="note-editor reveal" role="tabpanel">
-          <div class="note-editor-head"><div><small id="editorCountry">01 · SPAIN</small><h3 id="editorName">ドン・シモン</h3></div><span class="saved" id="savedState" role="status">端末に自動保存</span></div>
-          <div class="note-group"><p>色の印象</p><div class="swatches"><button class="swatch" type="button" data-color="紫が強い" aria-pressed="false">紫が強い</button><button class="swatch" type="button" data-color="濃い赤紫" aria-pressed="false">濃い赤紫</button><button class="swatch" type="button" data-color="赤が強い" aria-pressed="false">赤が強い</button><button class="swatch" type="button" data-color="オレンジ寄り" aria-pressed="false">オレンジ寄り</button></div></div>
-          <div class="note-group"><p>見つけた香り</p><div class="chip-options"><button class="aroma-chip" type="button" data-aroma="カシス" aria-pressed="false">カシス</button><button class="aroma-chip" type="button" data-aroma="ブラックベリー" aria-pressed="false">ブラックベリー</button><button class="aroma-chip" type="button" data-aroma="赤い果実" aria-pressed="false">赤い果実</button><button class="aroma-chip" type="button" data-aroma="スミレ" aria-pressed="false">スミレ</button><button class="aroma-chip" type="button" data-aroma="ピーマン" aria-pressed="false">ピーマン</button><button class="aroma-chip" type="button" data-aroma="ミント" aria-pressed="false">ミント</button><button class="aroma-chip" type="button" data-aroma="杉" aria-pressed="false">杉</button><button class="aroma-chip" type="button" data-aroma="バニラ" aria-pressed="false">バニラ</button></div></div>
+          <div class="note-editor-head"><div><small id="editorCountry">01 · FRANCE</small><h3 id="editorName">ユベール・ド・ブアール</h3></div><span class="saved" id="savedState" role="status">端末に自動保存</span></div>
+          <div class="note-group">
+            <div class="note-scale-label"><label for="colorBalanceRange">色の印象</label><output id="colorBalanceOut" for="colorBalanceRange">紫 50% / オレンジ 50%</output></div>
+            <input class="visual-range color-balance" id="colorBalanceRange" type="range" min="0" max="100" step="10" value="50" aria-label="左が紫100パーセント、右がオレンジ100パーセントの色の印象。10パーセント刻み">
+            <div class="scale-ends" aria-hidden="true"><span>紫 100%</span><span>オレンジ 100%</span></div>
+          </div>
+          <div class="note-group">
+            <p>見つけた香り</p>
+            <div class="note-scale-label"><label for="fruitAromaRange">果実の色</label><output id="fruitAromaOut" for="fruitAromaRange">黒（カシス）</output></div>
+            <div class="fruit-range-wrap"><input class="visual-range fruit-aroma" id="fruitAromaRange" type="range" min="0" max="6" step="1" value="3" aria-label="青から朱までの7段階の果実香カラースケール"></div>
+            <div class="fruit-scale-labels" aria-hidden="true"><span>青</span><span>紫</span><span>黒紫</span><span>黒</span><span>濃い赤</span><span>赤</span><span>朱</span></div>
+            <p class="aroma-extra-label">そのほかに見つけた香り</p>
+            <div class="chip-options"><button class="aroma-chip" type="button" data-aroma="スミレ" aria-pressed="false">スミレ</button><button class="aroma-chip" type="button" data-aroma="ピーマン" aria-pressed="false">ピーマン</button><button class="aroma-chip" type="button" data-aroma="ミント" aria-pressed="false">ミント</button><button class="aroma-chip" type="button" data-aroma="杉" aria-pressed="false">杉</button><button class="aroma-chip" type="button" data-aroma="バニラ" aria-pressed="false">バニラ</button></div>
+          </div>
           <div class="note-group">
             <div class="range-row"><label for="acidRange">酸 <output id="acidOut">3</output></label><input id="acidRange" type="range" min="1" max="5" value="3"><div class="range-ends"><span>穏やか</span><span>強い</span></div></div>
             <div class="range-row"><label for="tanninRange">タンニン <output id="tanninOut">3</output></label><input id="tanninRange" type="range" min="1" max="5" value="3"><div class="range-ends"><span>なめらか</span><span>強い</span></div></div>
@@ -641,11 +672,12 @@
         <h2 class="display reveal">30秒で、<br><em>おさらい。</em></h2>
         <form class="review-form reveal" id="reviewForm">
           <fieldset data-correct="b"><legend>Q1. カベルネ・ソーヴィニヨンの両親は？</legend><label class="review-option"><input type="radio" name="q1" value="a"><span>メルロー × シラー</span></label><label class="review-option"><input type="radio" name="q1" value="b"><span>カベルネ・フラン × ソーヴィニヨン・ブラン</span></label><label class="review-option"><input type="radio" name="q1" value="c"><span>ピノ・ノワール × シャルドネ</span></label></fieldset>
-          <fieldset data-correct="c"><legend>Q2. 典型的な香りの方向は？</legend><label class="review-option"><input type="radio" name="q2" value="a"><span>レモンと白い花</span></label><label class="review-option"><input type="radio" name="q2" value="b"><span>イチゴとキャンディ</span></label><label class="review-option"><input type="radio" name="q2" value="c"><span>カシスとブラックベリー</span></label></fieldset>
+          <fieldset data-correct="c"><legend>Q2. カベルネ・ソーヴィニヨンの典型的な香りの方向は？</legend><label class="review-option"><input type="radio" name="q2" value="a"><span>レモンと白い花</span></label><label class="review-option"><input type="radio" name="q2" value="b"><span>イチゴとキャンディ</span></label><label class="review-option"><input type="radio" name="q2" value="c"><span>カシスとブラックベリー</span></label></fieldset>
           <fieldset data-correct="a"><legend>Q3. 赤ワインの味を観察する3要素は？</legend><label class="review-option"><input type="radio" name="q3" value="a"><span>酸・タンニン・甘み</span></label><label class="review-option"><input type="radio" name="q3" value="b"><span>色・温度・泡</span></label><label class="review-option"><input type="radio" name="q3" value="c"><span>香り・産地・価格</span></label></fieldset>
-          <fieldset data-correct="b"><legend>Q4. カベルネの原産地とされる場所は？</legend><label class="review-option"><input type="radio" name="q4" value="a"><span>ブルゴーニュ</span></label><label class="review-option"><input type="radio" name="q4" value="b"><span>ボルドー</span></label><label class="review-option"><input type="radio" name="q4" value="c"><span>トスカーナ</span></label></fieldset>
+          <fieldset data-correct="b"><legend>Q4. カベルネ・ソーヴィニヨンの原産地とされる場所は？</legend><label class="review-option"><input type="radio" name="q4" value="a"><span>ブルゴーニュ</span></label><label class="review-option"><input type="radio" name="q4" value="b"><span>ボルドー</span></label><label class="review-option"><input type="radio" name="q4" value="c"><span>トスカーナ</span></label></fieldset>
+          <fieldset data-type="keywords"><legend>Q5. カベルネ・ソーヴィニヨンのワインの特徴を表す3つの「〇い」は？</legend><div class="review-fill"><label><span>1つ目</span><input type="text" name="q5_1" maxlength="3" autocomplete="off" placeholder="○い" aria-label="3Kの1つ目"></label><label><span>2つ目</span><input type="text" name="q5_2" maxlength="3" autocomplete="off" placeholder="○い" aria-label="3Kの2つ目"></label><label><span>3つ目</span><input type="text" name="q5_3" maxlength="3" autocomplete="off" placeholder="○い" aria-label="3Kの3つ目"></label></div></fieldset>
           <button class="check-button" type="submit">答え合わせする</button>
-          <p class="review-result" id="reviewResult" role="status" aria-live="polite">4問すべて選んだら、答え合わせ。</p>
+          <p class="review-result" id="reviewResult" role="status" aria-live="polite">5問すべて答えたら、答え合わせ。</p>
         </form>
       </div>
     </section>
@@ -724,18 +756,39 @@
     const storageKey = 'wine-study-20260820-notes';
     let notes = {};
     try { notes = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch (error) { notes = {}; }
-    let activeWine = 'spain';
-    const defaultNote = () => ({ color: '', aromas: [], acid: 3, tannin: 3, body: 3, memo: '' });
+    let activeWine = 'france';
+    const defaultNote = () => ({ colorBalance: 50, fruitAroma: 3, aromas: [], acid: 3, tannin: 3, body: 3, memo: '' });
+    const legacyColorBalance = { '紫が強い': 10, '濃い赤紫': 35, '赤が強い': 65, 'オレンジ寄り': 90 };
+    const legacyFruitAroma = { 'ブラックベリー': 2, 'カシス': 3, '赤い果実': 5 };
+    const fruitAromaNames = ['青（ブルーベリー）', '紫（ブルーベリー）', '黒紫（ブラックベリー）', '黒（カシス）', '濃い赤（ブラックチェリー）', '赤（ラズベリー）', '朱（乾燥イチジク）'];
     const tabs = [...document.querySelectorAll('.note-tab')];
-    const swatches = [...document.querySelectorAll('.swatch')];
     const aromaChips = [...document.querySelectorAll('.aroma-chip')];
+    const colorBalance = document.querySelector('#colorBalanceRange');
+    const colorBalanceOut = document.querySelector('#colorBalanceOut');
+    const fruitAroma = document.querySelector('#fruitAromaRange');
+    const fruitAromaOut = document.querySelector('#fruitAromaOut');
     const acid = document.querySelector('#acidRange');
     const tannin = document.querySelector('#tanninRange');
     const body = document.querySelector('#bodyRange');
     const memo = document.querySelector('#memoText');
     const savedState = document.querySelector('#savedState');
 
-    function currentNote() { return notes[activeWine] || defaultNote(); }
+    function currentNote() {
+      const stored = notes[activeWine] || {};
+      const note = { ...defaultNote(), ...stored };
+      if (stored.colorBalance == null && stored.color) note.colorBalance = legacyColorBalance[stored.color] ?? 50;
+      note.colorBalance = Math.max(0, Math.min(100, Math.round(Number(note.colorBalance) / 10) * 10));
+      if (stored.fruitAroma == null && Array.isArray(stored.aromas)) {
+        const legacyFruit = stored.aromas.find(aroma => legacyFruitAroma[aroma] != null);
+        if (legacyFruit) note.fruitAroma = legacyFruitAroma[legacyFruit];
+      }
+      return note;
+    }
+    function renderColorBalance(value) {
+      const orange = Number(value);
+      colorBalanceOut.value = `紫 ${100 - orange}% / オレンジ ${orange}%`;
+    }
+    function renderFruitAroma(value) { fruitAromaOut.value = fruitAromaNames[Number(value)]; }
     function saveNotes() {
       try {
         localStorage.setItem(storageKey, JSON.stringify(notes));
@@ -749,7 +802,10 @@
       const note = currentNote();
       document.querySelector('#editorCountry').textContent = tab.dataset.country;
       document.querySelector('#editorName').textContent = tab.dataset.name;
-      swatches.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.color === note.color)));
+      colorBalance.value = note.colorBalance;
+      fruitAroma.value = note.fruitAroma;
+      renderColorBalance(note.colorBalance);
+      renderFruitAroma(note.fruitAroma);
       aromaChips.forEach(button => button.setAttribute('aria-pressed', String(note.aromas.includes(button.dataset.aroma))));
       [[acid, 'acid'], [tannin, 'tannin'], [body, 'body']].forEach(([input, key]) => {
         input.value = note[key];
@@ -766,10 +822,14 @@
       tabs.forEach(item => item.setAttribute('aria-selected', String(item === tab)));
       renderEditor();
     }));
-    swatches.forEach(button => button.addEventListener('click', () => {
-      updateNote({ color: button.dataset.color });
-      swatches.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    }));
+    colorBalance.addEventListener('input', () => {
+      renderColorBalance(colorBalance.value);
+      updateNote({ colorBalance: Number(colorBalance.value) });
+    });
+    fruitAroma.addEventListener('input', () => {
+      renderFruitAroma(fruitAroma.value);
+      updateNote({ fruitAroma: Number(fruitAroma.value) });
+    });
     aromaChips.forEach(button => button.addEventListener('click', () => {
       const selected = new Set(currentNote().aromas);
       selected.has(button.dataset.aroma) ? selected.delete(button.dataset.aroma) : selected.add(button.dataset.aroma);
@@ -795,6 +855,16 @@
       let answered = 0;
       let score = 0;
       fields.forEach(field => {
+        if (field.dataset.type === 'keywords') {
+          const values = [...field.querySelectorAll('input[type="text"]')].map(input => input.value.trim().replace(/\s/g, ''));
+          if (values.every(Boolean)) {
+            answered += 1;
+            const submitted = [...values].sort().join('|');
+            const correct = ['濃い', '黒い', '強い'].sort().join('|');
+            if (submitted === correct) score += 1;
+          }
+          return;
+        }
         const selected = field.querySelector('input:checked');
         if (selected) {
           answered += 1;
@@ -806,8 +876,8 @@
         result.textContent = `あと${fields.length - answered}問。すべて選んでみよう。`;
         return;
       }
-      const message = score === 4 ? '完璧。次の1杯で「黒・濃・強」を思い出して。' : score >= 3 ? 'あと一歩。カベルネの輪郭はもう掴めています。' : 'もう一度「カベルネらしさを1枚に」を見れば大丈夫。';
-      result.innerHTML = `<strong>${score} / 4 正解</strong><br>${message}`;
+      const message = score === fields.length ? '完璧。次の1杯で「濃い・黒い・強い」を思い出して。' : score >= 4 ? 'あと一歩。カベルネの輪郭はもう掴めています。' : 'もう一度「カベルネらしさを、色・香り・味で」を見れば大丈夫。';
+      result.innerHTML = `<strong>${score} / ${fields.length} 正解</strong><br>${message}`;
     });
   </script>
 </body>
